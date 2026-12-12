@@ -1,0 +1,36 @@
+{
+ "version": 1,
+ "generated": "2026-12-06T23:19:24Z",
+ "source_latest": "2026-12-06T21:45Z",
+ "lag_minutes": 94,
+ "window_days": 31,
+ "window_records": 143610,
+ "streets": 1124,
+ "kinds": {
+  "buvet": 141,
+  "cold": 7758,
+  "gas": 693,
+  "heat": 66811,
+  "hot": 14858,
+  "lift": 19674,
+  "light": 1637,
+  "pipes": 1539,
+  "power": 30499
+ },
+ "months": {
+  "2026-10": 54627,
+  "2026-11": 154439,
+  "2026-12": 18773
+ },
+ "areas": {
+  "pivnichno-brovarskyi": {
+   "file": "areas/pivnichno-brovarskyi.json",
+   "recent": "areas/pivnichno-brovarskyi-recent.json",
+   "streets": 8,
+   "n": 2374,
+   "n_recent": 71
+  }
+ },
+ "buvets": 182,
+ "source": "КБУ «Контактний центр міста Києва» (1551), data.gov.ua, CC BY 4.0"
+}
