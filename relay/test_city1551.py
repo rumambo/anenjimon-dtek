@@ -184,3 +184,21 @@ class RunTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BuvetsFallbackTest(unittest.TestCase):
+    def test_bad_csv_keeps_previous_list(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)
+            src = out / "src"
+            src.mkdir()
+            now = dt.datetime(2026, 11, 5, 12, 0, tzinfo=dt.timezone.utc)
+            rows = [row("1/1", "2026-11-04T08:50Z", "Холодне водопостачання", "Відсутність ХВП")]
+            (src / "2026-11.json").write_text(json.dumps(rows), encoding="utf-8")
+            (src / "2026-10.json").write_text("[]", encoding="utf-8")
+            c.run(out, now, src, BUVETS)
+            before = json.loads((out / "buvets/buvets.json").read_text(encoding="utf-8"))["items"]
+            meta = c.run(out, now, src, b'{"type":"FeatureCollection","features":[]}')
+            after = json.loads((out / "buvets/buvets.json").read_text(encoding="utf-8"))["items"]
+            self.assertEqual(meta["buvets"], 60)
+            self.assertEqual([b["id"] for b in after], [b["id"] for b in before])

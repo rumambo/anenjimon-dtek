@@ -586,7 +586,12 @@ def run(out: Path, now: dt.datetime, source_dir: Path | None = None,
         except Exception as e:  # noqa: BLE001
             print(f"  бюветы недоступны, оставляю прошлый список: {e}", file=sys.stderr)
             buvets_csv = None
-    buvets = build_buvets(out, buvets_csv, window, now)
+    try:
+        buvets = build_buvets(out, buvets_csv, window, now)
+    except Exception as e:  # noqa: BLE001
+        # источник бюветов сменил формат (ссылка на CSV теперь ведёт на GeoJSON) — не роняем 1551
+        print(f"  бюветы не разобраны, оставляю прошлый список: {e}", file=sys.stderr)
+        buvets = build_buvets(out, None, window, now)
 
     latest = max((r["t"] for r in cur_recs), default=None) or max((r["t"] for r in prev_recs), default=None)
     index, slugs = build_streets(out, window)
