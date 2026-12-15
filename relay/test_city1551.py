@@ -29,6 +29,24 @@ BUVETS = (
 ).encode()
 
 
+def buvets_geojson(n=60, **extra):
+    feats = []
+    for i in range(1, n + 1):
+        pr = {
+            "objectid": 1000 + i, "district": "Дніпровський", "address": f"просп. Миру, {i}",
+            "addressthoroughfare": "просп. Миру", "addresslocatordesignator": str(i),
+            "organizationname": "СВКП \"Київводфонд\"", "deep": "Свердловина — 100 м", "welldepth": 100,
+            "electro": "Не підключається до генератора", "generator": "Так" if i % 2 else "Ні",
+            "wateranalysis": None, "actual_buv": 1, "rgb": "#0091DA",
+            "lat": 50.4 + i / 1000, "long": 30.6, "globalid": f"{{G{i}}}", "location": f"просп. Миру {i}",
+        }
+        feats.append({"type": "Feature", "id": 1000 + i,
+                      "geometry": {"type": "Point", "coordinates": [30.6, 50.4 + i / 1000]}, "properties": pr})
+    data = {"type": "FeatureCollection", "features": feats}
+    data.update(extra)
+    return data
+
+
 class SlugTest(unittest.TestCase):
     def test_translit(self):
         self.assertEqual(c.slugify("вул. Андрія Малишка"), "vul-andriia-malyshka")
@@ -202,3 +220,63 @@ class BuvetsFallbackTest(unittest.TestCase):
             after = json.loads((out / "buvets/buvets.json").read_text(encoding="utf-8"))["items"]
             self.assertEqual(meta["buvets"], 60)
             self.assertEqual([b["id"] for b in after], [b["id"] for b in before])
+
+
+class BuvetsGeoJsonTest(unittest.TestCase):
+    def test_parse_fields(self):
+        data = buvets_geojson()
+        f = data["features"]
+        f[0]["properties"]["actual_buv"] = 0
+        f[1]["properties"]["addresslocatordesignator"] = None
+        f[1]["properties"]["addressthoroughfare"] = "перетин вулиць Ружинської і Тешебаєва"
+        f[2]["properties"]["lat"] = None          # координаты берутся из geometry
+        f[3]["geometry"] = None
+        f[3]["properties"]["lat"] = f[3]["properties"]["long"] = None   # без координат — пропуск
+        rows = c.parse_buvets(json.dumps(data, ensure_ascii=False).encode())
+        self.assertEqual(len(rows), 59)
+        by_id = {r["id"]: r for r in rows}
+        self.assertFalse(by_id["1001"]["works"])
+        self.assertTrue(by_id["1001"]["generator"])
+        self.assertFalse(by_id["1002"]["generator"])
+        self.assertIsNone(by_id["1002"]["house"])
+        self.assertEqual(by_id["1002"]["street"], "перетин вулиць Ружинської і Тешебаєва")
+        self.assertEqual((by_id["1003"]["lat"], by_id["1003"]["lon"]), (50.403, 30.6))
+        self.assertNotIn("1004", by_id)
+        r = by_id["1010"]
+        self.assertEqual((r["street"], r["house"], r["district"], r["depth_m"]), ("просп. Миру", "10", "Дніпровський", 100))
+        self.assertTrue(r["works"])
+
+    def test_csv_still_parsed(self):
+        self.assertEqual(len(c.parse_buvets(BUVETS)), 60)
+
+    def test_run_with_geojson(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)
+            src = out / "src"
+            src.mkdir()
+            now = dt.datetime(2026, 11, 5, 12, 0, tzinfo=dt.timezone.utc)
+            rows = [row("1/1", "2026-11-04T08:50Z", "Робота бюветів", "Не працює бювет",
+                        street="просп. Миру", house="7")]
+            (src / "2026-11.json").write_text(json.dumps(rows), encoding="utf-8")
+            (src / "2026-10.json").write_text("[]", encoding="utf-8")
+            meta = c.run(out, now, src, json.dumps(buvets_geojson(), ensure_ascii=False).encode())
+            self.assertEqual(meta["buvets"], 60)
+            items = json.loads((out / "buvets/buvets.json").read_text(encoding="utf-8"))["items"]
+            self.assertEqual(next(i for i in items if i["house"] == "7").get("complaints_7d"), 1)
+
+    def test_gis_error_or_truncated_keeps_previous_list(self):
+        with tempfile.TemporaryDirectory() as d:
+            out = Path(d)
+            src = out / "src"
+            src.mkdir()
+            now = dt.datetime(2026, 11, 5, 12, 0, tzinfo=dt.timezone.utc)
+            (src / "2026-11.json").write_text(json.dumps(
+                [row("1/1", "2026-11-04T08:50Z", "Холодне водопостачання", "Відсутність ХВП")]), encoding="utf-8")
+            (src / "2026-10.json").write_text("[]", encoding="utf-8")
+            c.run(out, now, src, BUVETS)
+            for bad in ({"error": {"code": 400, "message": "Invalid query"}},
+                        buvets_geojson(exceededTransferLimit=True)):
+                meta = c.run(out, now, src, json.dumps(bad).encode())
+                self.assertEqual(meta["buvets"], 60)
+                items = json.loads((out / "buvets/buvets.json").read_text(encoding="utf-8"))["items"]
+                self.assertTrue(all(i["id"].isdigit() and int(i["id"]) <= 60 for i in items))
