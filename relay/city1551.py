@@ -51,6 +51,7 @@ except Exception:  # pragma: no cover
 
 VERSION = 1
 API_MONTH = "https://data.1551.gov.ua/api/data/{y:04d}/{m:02d}"
+# с декабря 2026 эта ссылка отвечает 302 на GeoJSON городской ГИС; parse_buvets читает оба формата
 BUVETS_CSV = (
     "https://data.gov.ua/dataset/aa653434-69d3-43a3-b609-5a580d48df16/resource/"
     "d2ff10fc-d217-4371-adcd-e97fa6ba56d5/download/buvets.csv"
@@ -459,6 +460,84 @@ def house_root(h: str | None) -> str:
     return norm_space(h).lower().replace(" ", "")
 
 
+def _txt(v) -> str:
+    """Значение поля как строка без лишних пробелов (в GeoJSON бывают числа и null)."""
+    return norm_space(v if isinstance(v, str) else (None if v is None else str(v)))
+
+
+def _buvet_house(v) -> str | None:
+    house = _txt(v)
+    return None if house.lower() in ("", "null") else house
+
+
+def parse_buvets(raw: bytes) -> list[dict]:
+    """Бюветы из источника: GeoJSON городской ГИС (ссылка data.gov.ua с декабря 2026
+    перенаправляет туда) или прежний CSV data.gov.ua — формат определяется по содержимому."""
+    text = raw.decode("utf-8-sig")
+    if text.lstrip().startswith("{"):
+        return _parse_buvets_geojson(json.loads(text))
+    return _parse_buvets_csv(text)
+
+
+def _parse_buvets_geojson(data: dict) -> list[dict]:
+    if data.get("error"):
+        raise ValueError(f"ГИС вернула ошибку: {data['error']}")
+    if data.get("exceededTransferLimit") or (data.get("properties") or {}).get("exceededTransferLimit"):
+        raise ValueError("ГИС отдала не все бюветы (exceededTransferLimit)")
+    rows = []
+    for f in data.get("features") or []:
+        pr = f.get("properties") or {}
+        lat, lon = pr.get("lat"), pr.get("long")
+        if not isinstance(lat, (int, float)) or not isinstance(lon, (int, float)):
+            coords = (f.get("geometry") or {}).get("coordinates") or []
+            if len(coords) < 2:
+                continue
+            lon, lat = coords[0], coords[1]
+        try:
+            lat, lon = float(lat), float(lon)
+        except (TypeError, ValueError):
+            continue
+        if lat != lat or lon != lon:
+            continue
+        rows.append({
+            "id": _txt(pr.get("objectid") or pr.get("globalid")),
+            "street": _txt(pr.get("addressthoroughfare")),
+            "house": _buvet_house(pr.get("addresslocatordesignator")),
+            "district": _txt(pr.get("district")) or None,
+            "lat": round(lat, 6),
+            "lon": round(lon, 6),
+            "works": str(pr.get("actual_buv")).strip() == "1",
+            "generator": _txt(pr.get("generator")).lower() == "так",
+            "depth_m": _int_or_none(pr.get("welldepth")),
+            "analysis": _txt(pr.get("wateranalysis")) or None,
+        })
+    return rows
+
+
+def _parse_buvets_csv(text: str) -> list[dict]:
+    rows = []
+    for r in csv.DictReader(io.StringIO(text)):
+        try:
+            lat, lon = float(r.get("lat") or "nan"), float(r.get("lon") or "nan")
+        except ValueError:
+            continue
+        if lat != lat or lon != lon:
+            continue
+        rows.append({
+            "id": norm_space(r.get("uid")),
+            "street": norm_space(r.get("addressThoroughfare")),
+            "house": _buvet_house(r.get("addressLocatorDesignator")),
+            "district": norm_space(r.get("addressPostDistrict")) or None,
+            "lat": round(lat, 6),
+            "lon": round(lon, 6),
+            "works": norm_space(r.get("status")).lower() == "працює",
+            "generator": norm_space(r.get("generator")).upper() == "TRUE",
+            "depth_m": _int_or_none(r.get("wellDepth")),
+            "analysis": norm_space(r.get("waterAnalysis")) or None,
+        })
+    return rows
+
+
 def build_buvets(out: Path, csv_bytes: bytes | None, recs: list[dict], now: dt.datetime) -> list[dict] | None:
     path = out / "buvets" / "buvets.json"
     if csv_bytes is None:
@@ -470,30 +549,9 @@ def build_buvets(out: Path, csv_bytes: bytes | None, recs: list[dict], now: dt.d
             it.pop("complaints_7d", None)
         source_updated = prev.get("source_fetched")
     else:
-        text = csv_bytes.decode("utf-8-sig")
-        rows = []
-        for r in csv.DictReader(io.StringIO(text)):
-            try:
-                lat, lon = float(r.get("lat") or "nan"), float(r.get("lon") or "nan")
-            except ValueError:
-                continue
-            if lat != lat or lon != lon:
-                continue
-            house = norm_space(r.get("addressLocatorDesignator"))
-            rows.append({
-                "id": norm_space(r.get("uid")),
-                "street": norm_space(r.get("addressThoroughfare")),
-                "house": None if house.lower() in ("", "null") else house,
-                "district": norm_space(r.get("addressPostDistrict")) or None,
-                "lat": round(lat, 6),
-                "lon": round(lon, 6),
-                "works": norm_space(r.get("status")).lower() == "працює",
-                "generator": norm_space(r.get("generator")).upper() == "TRUE",
-                "depth_m": _int_or_none(r.get("wellDepth")),
-                "analysis": norm_space(r.get("waterAnalysis")) or None,
-            })
+        rows = parse_buvets(csv_bytes)
         if len(rows) < 50:
-            raise ValueError(f"в CSV бюветов подозрительно мало строк: {len(rows)}")
+            raise ValueError(f"в списке бюветов подозрительно мало строк: {len(rows)}")
         source_updated = now.strftime("%Y-%m-%dT%H:%MZ")
 
     since = now - dt.timedelta(days=7)
@@ -589,7 +647,7 @@ def run(out: Path, now: dt.datetime, source_dir: Path | None = None,
     try:
         buvets = build_buvets(out, buvets_csv, window, now)
     except Exception as e:  # noqa: BLE001
-        # источник бюветов сменил формат (ссылка на CSV теперь ведёт на GeoJSON) — не роняем 1551
+        # источник бюветов недоступен или сменил формат — не роняем 1551
         print(f"  бюветы не разобраны, оставляю прошлый список: {e}", file=sys.stderr)
         buvets = build_buvets(out, None, window, now)
 
