@@ -148,7 +148,11 @@ class DtekTest(unittest.TestCase):
             order, area, st = run(out, t0 + dt.timedelta(hours=4), [street(a)])
             self.assertEqual(order, [a, b, c])
             self.assertFalse(st[b]["fresh"])
-            self.assertEqual(len(area["emergencies"]), 1)
+            self.assertEqual([(e["house"], e["fresh"]) for e in area["emergencies"]], [("3", False)])
+            for page in ("status.md", "index.html"):
+                text = (out / "dtek" / page).read_text(encoding="utf-8")
+                self.assertIn("Станом на 25.12.2026, 10:00:00", text)
+                self.assertNotIn("🔴 Немає світла", text.replace("*", ""))
             _, area, st = run(out, t0 + dt.timedelta(hours=25), [])
             self.assertEqual(area["emergencies"], [])
             self.assertEqual(st[b]["houses_total"], 0)

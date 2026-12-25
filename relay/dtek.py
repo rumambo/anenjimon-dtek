@@ -123,7 +123,8 @@ def merge_previous(raw: dict, previous: dict, target_streets: list[str], now: dt
                  "checked_utc": None, "checked_kyiv": None, "fresh": False}
         streets[name] = d
     return {**raw, "streets": streets,
-            "active_emergencies": [e for d in streets.values() for e in d.get("emergencies", [])]}
+            "active_emergencies": [{**e, "checked_kyiv": d["checked_kyiv"], "fresh": d["fresh"]}
+                                   for d in streets.values() for e in d.get("emergencies", [])]}
 
 
 def not_fresh(streets_data: dict) -> list[str]:
@@ -498,7 +499,8 @@ def build_markdown_dashboard(kyiv_str: str, streets_data: dict, active_emergenci
             sub_type = em.get("sub_type") or "Аварійний ремонт"
             start_date = em.get("start_date") or "—"
             end_date = em.get("end_date") or "Уточнюється"
-            lines.append(f"| **{street}, {house}** | 🔴 **Немає світла** | {sub_type} | {start_date} | **{end_date}** |")
+            status = "🔴 **Немає світла**" if em.get("fresh", True) else f"⚪ Станом на {em.get('checked_kyiv')}"
+            lines.append(f"| **{street}, {house}** | {status} | {sub_type} | {start_date} | **{end_date}** |")
     else:
         lines.append("🟢 **Наразі активних аварійних відключень не зафіксовано.**  ")
         lines.append("Електропостачання здійснюється у звичайному режимі або за графіками стабілізаційних відключень.")
@@ -570,10 +572,12 @@ def build_html_dashboard(kyiv_str: str, streets_data: dict, active_emergencies: 
             start_date = em.get("start_date") or "—"
             end_date = em.get("end_date") or "Уточнюється"
             reasons = "; ".join(em.get("reasons", []))
+            status = ('<span class="badge badge-red">🔴 Немає світла</span>' if em.get("fresh", True)
+                      else f'<span class="badge">⚪ Станом на {em.get("checked_kyiv")}</span>')
             em_rows.append(f"""
             <tr>
               <td><strong>{street}, {house}</strong></td>
-              <td><span class="badge badge-red">🔴 Немає світла</span></td>
+              <td>{status}</td>
               <td>{sub_type} <span class="sub-text">({reasons})</span></td>
               <td>{start_date}</td>
               <td class="highlight">{end_date}</td>
