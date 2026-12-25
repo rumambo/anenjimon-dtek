@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Ретранслятор даних про аварії ДТЕК для AnenjiMon (масив Північно-Броварський).
 
-Запускається через GitHub Actions кожні 10 хвилин. Відкриває безголовий браузер
+Запускається через GitHub Actions раз на 30 хвилин. Відкриває безголовий браузер
 (Playwright Chromium) на сторінці https://www.dtek-kem.com.ua/ua/shutdowns,
 проходить WAF (Cloudflare / Incapsula) та у сесії сторінки опитує внутрішній
 AJAX ендпоінт ДТЕК (/ua/ajax) за 8 вулицями масиву:
@@ -45,6 +45,14 @@ except ImportError:
 
 DTEK_URL = "https://www.dtek-kem.com.ua/ua/shutdowns"
 
+# Сайт ДТЕК обмежує часті запити: після кількох поспіль відповідає 403 на все. Тому між вулицями —
+# пауза, а після першого 403 запуск зупиняється; решту вулиць читає наступний (див. street_order).
+STREET_PAUSE_MS = 5000
+# Дані вулиці старші — вже не «зараз»: бот їх не застосовує, на сторінці пишемо «немає свіжих даних».
+STREET_FRESH = dt.timedelta(hours=3)
+# Ще старші — не показуємо зовсім.
+STREET_KEEP = dt.timedelta(hours=24)
+
 
 def get_kyiv_time(now: dt.datetime | None = None) -> tuple[str, str]:
     """Повертає ISO UTC час та читабельний рядок за київським часом."""
@@ -63,6 +71,64 @@ def get_kyiv_time(now: dt.datetime | None = None) -> tuple[str, str]:
     iso_utc = now.strftime("%Y-%m-%dT%H:%M:%SZ")
     kyiv_str = kyiv_dt.strftime("%d.%m.%Y, %H:%M:%S")
     return iso_utc, kyiv_str
+
+
+def _parse_utc(s: str | None) -> dt.datetime | None:
+    try:
+        return dt.datetime.strptime(s or "", "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
+    except ValueError:
+        return None
+
+
+def load_previous(out_dir: Path) -> dict:
+    """Вулиці з минулого запуску (dtek/latest.json), які тоді вдалося прочитати: {назва: дані}."""
+    try:
+        prev = json.loads((out_dir / "dtek" / "latest.json").read_text(encoding="utf-8"))
+        generated = prev["metadata"]["generated_utc"]
+        streets = prev["streets"].items()
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return {}
+    res = {}
+    for name, d in streets:
+        if not d.get("houses_total"):
+            continue  # тоді вулиця не прочиталась
+        checked = d.get("checked_utc") or generated  # до появи checked_utc — час усього запуску
+        if _parse_utc(checked):
+            res[name] = {**d, "checked_utc": checked}
+    return res
+
+
+def street_order(target_streets: list[str], previous: dict) -> list[str]:
+    """Спершу вулиці, яких не читали найдовше: якщо сайт почне відмовляти, черга дійде до всіх."""
+    return sorted(target_streets, key=lambda s: previous.get(s, {}).get("checked_utc", ""))
+
+
+def merge_previous(raw: dict, previous: dict, target_streets: list[str], now: dt.datetime) -> dict:
+    """Непрочитана вулиця — це «немає даних», а не «аварій немає»: лишаємо її останній відомий стан."""
+    streets = {}
+    for name in target_streets:
+        d = raw.get("streets", {}).get(name)
+        if d and d.get("houses_total"):
+            d = {**d, "checked_utc": now.strftime("%Y-%m-%dT%H:%M:%SZ")}
+        else:
+            d = previous.get(name)
+            if d and now - _parse_utc(d["checked_utc"]) > STREET_KEEP:
+                d = None
+        if d:
+            checked = _parse_utc(d["checked_utc"])
+            d = {**d, "checked_kyiv": get_kyiv_time(checked)[1], "fresh": now - checked <= STREET_FRESH}
+        else:
+            d = {"pattern": name, "matched_name": name, "has_emergency": False, "emergencies_count": 0,
+                 "emergencies": [], "houses_total": 0, "houses": {}, "preset": None, "fact": None,
+                 "checked_utc": None, "checked_kyiv": None, "fresh": False}
+        streets[name] = d
+    return {**raw, "streets": streets,
+            "active_emergencies": [e for d in streets.values() for e in d.get("emergencies", [])]}
+
+
+def not_fresh(streets_data: dict) -> list[str]:
+    """Вулиці без свіжих даних."""
+    return [s for s, d in streets_data.items() if not d.get("fresh", True)]
 
 
 def scrape_dtek(target_streets: list[str]) -> dict:
@@ -110,7 +176,7 @@ def scrape_dtek(target_streets: list[str]) -> dict:
                 page.wait_for_timeout(6000)
 
                 scrape_result = page.evaluate(
-                    """async (streetsToMonitor) => {
+                    """async ([streetsToMonitor, pauseMs]) => {
                         function norm(s) {
                             if (!s) return '';
                             return s.toLowerCase()
@@ -210,7 +276,9 @@ def scrape_dtek(target_streets: list[str]) -> dict:
                         const streetResults = {};
                         const activeEmergencies = [];
 
+                        let blocked = false;
                         for (const targetPattern of streetsToMonitor) {
+                            await new Promise(r => setTimeout(r, pauseMs));
                             // Знаходимо назву вулиці в базі ДТЕК
                             let matchedName = allStreets.find(s => {
                                 const sNorm = norm(s);
@@ -247,6 +315,7 @@ def scrape_dtek(target_streets: list[str]) -> dict:
                                     headers: ajaxHeaders,
                                     body: p1.toString()
                                 });
+                                blocked = r1.status === 403 || r1.status === 429;
                                 const t1 = await r1.text();
                                 if (r1.ok && t1) {
                                     const j1 = JSON.parse(t1);
@@ -260,7 +329,7 @@ def scrape_dtek(target_streets: list[str]) -> dict:
                             }
 
                             // Спроба 2: прямі параметри
-                            if (!homeData || !homeData.data) {
+                            if (!blocked && (!homeData || !homeData.data)) {
                                 try {
                                     const p2 = new URLSearchParams();
                                     if (csrfParam && csrfToken) {
@@ -277,6 +346,7 @@ def scrape_dtek(target_streets: list[str]) -> dict:
                                         headers: ajaxHeaders,
                                         body: p2.toString()
                                     });
+                                    blocked = r2.status === 403 || r2.status === 429;
                                     const t2 = await r2.text();
                                     if (r2.ok && t2) {
                                         const j2 = JSON.parse(t2);
@@ -288,6 +358,11 @@ def scrape_dtek(target_streets: list[str]) -> dict:
                                 } catch (e) {
                                     console.error(`[DTEK] getHomeNum p2 error for ${matchedName}:`, e);
                                 }
+                            }
+
+                            if (blocked) {
+                                console.log(`[DTEK] Сайт відмовляє на "${matchedName}" — решту вулиць прочитає наступний запуск`);
+                                break;
                             }
 
                             const streetEmergencies = [];
@@ -364,7 +439,7 @@ def scrape_dtek(target_streets: list[str]) -> dict:
                             streets: streetResults
                         };
                     }""",
-                    target_streets,
+                    [target_streets, STREET_PAUSE_MS],
                 )
 
                 if scrape_result:
@@ -386,16 +461,23 @@ def scrape_dtek(target_streets: list[str]) -> dict:
     return scrape_result
 
 
+def no_data_text(d: dict) -> str:
+    checked = d.get("checked_kyiv")
+    return "Немає свіжих даних" + (f" (останні — {checked})" if checked else "")
+
+
 def build_markdown_dashboard(kyiv_str: str, streets_data: dict, active_emergencies: list[dict]) -> str:
     """Генерує зручну та зрозумілу таблицю в форматі Markdown для нетехнічних користувачів."""
     lines = [
         "# ⚡ Стан електропостачання та аварії ДТЕК",
         "",
-        f"> **Останнє оновлення:** {kyiv_str} *(оновлюється кожні 10 хвилин)*  ",
+        f"> **Останнє оновлення:** {kyiv_str} *(оновлюється приблизно раз на 30 хвилин)*  ",
     ]
 
     if active_emergencies:
         lines.append(f"> **Загальний стан:** 🔴 **ВИЯВЛЕНО АВАРІЇ ({len(active_emergencies)})**")
+    elif not_fresh(streets_data):
+        lines.append("> **Загальний стан:** ⚪ **АВАРІЙ НЕ ВИДНО, АЛЕ НЕ ПРО ВСІ ВУЛИЦІ Є СВІЖІ ДАНІ**")
     else:
         lines.append("> **Загальний стан:** 🟢 **ШТАТНИЙ РЕЖИМ (АВАРІЙ НЕМАЄ)**")
 
@@ -449,6 +531,10 @@ def build_markdown_dashboard(kyiv_str: str, streets_data: dict, active_emergenci
             other_count = max(0, houses_total - len(em_list))
             other_text = f" *(в інших {other_count} будинках аварій немає)*" if other_count > 0 else ""
             status_desc = f"⚠️ **Аварія в будинках № {houses_str}**{other_text}"
+            if not d.get("fresh", True):
+                status_desc += f" — станом на {d.get('checked_kyiv')}"
+        elif not d.get("fresh", True):
+            status_desc = "⚪ " + no_data_text(d)
         else:
             status_desc = "🟢 **Аварій немає**, електропостачання в нормі"
 
@@ -458,7 +544,7 @@ def build_markdown_dashboard(kyiv_str: str, streets_data: dict, active_emergenci
         "",
         "---",
         "",
-        "> ℹ️ *Дані автоматично збираються безпосередньо з сайту ДТЕК Київські електромережі за допомогою GitHub Actions раз на 10 хвилин.*",
+        "> ℹ️ *Дані автоматично збираються безпосередньо з сайту ДТЕК Київські електромережі за допомогою GitHub Actions приблизно раз на 30 хвилин.*",
         "",
     ])
     return "\n".join(lines)
@@ -467,8 +553,12 @@ def build_markdown_dashboard(kyiv_str: str, streets_data: dict, active_emergenci
 def build_html_dashboard(kyiv_str: str, streets_data: dict, active_emergencies: list[dict], target_streets: list[str]) -> str:
     """Генерує зручну, сучасну та адаптивну HTML-сторінку зі статусами та таблицями."""
     status_text = f"ВИЯВЛЕНО АВАРІЇ ({len(active_emergencies)})" if active_emergencies else "ШТАТНИЙ РЕЖИМ (АВАРІЙ НЕМАЄ)"
+    if not active_emergencies and not_fresh(streets_data):
+        status_text = "АВАРІЙ НЕ ВИДНО, АЛЕ НЕ ПРО ВСІ ВУЛИЦІ Є СВІЖІ ДАНІ"
     status_badge_bg = "#dc2626" if active_emergencies else "#16a34a"
     status_icon = "🔴" if active_emergencies else "🟢"
+    if not active_emergencies and not_fresh(streets_data):
+        status_badge_bg, status_icon = "#64748b", "⚪"
     total_houses = sum(d.get("houses_total", 0) for d in streets_data.values())
 
     if active_emergencies:
@@ -537,6 +627,11 @@ def build_html_dashboard(kyiv_str: str, streets_data: dict, active_emergencies: 
             houses_str = ", ".join(sorted([str(e.get("house", "")) for e in em_list], key=lambda x: (int(re.sub(r'\D', '', x) or 0), x)))
             badge = '<span class="badge badge-red">⚠️ Аварія</span>'
             status_desc = f"<strong>Аварія в будинках № {houses_str}</strong>"
+            if not d.get("fresh", True):
+                status_desc += f" — станом на {d.get('checked_kyiv')}"
+        elif not d.get("fresh", True):
+            badge = '<span class="badge">⚪ Немає даних</span>'
+            status_desc = no_data_text(d)
         else:
             badge = '<span class="badge badge-green">🟢 Норма</span>'
             status_desc = "Аварій немає, світло є"
@@ -821,6 +916,7 @@ def build_output(out_dir: Path, target_streets: list[str], raw_result: dict, now
         "last_updated_kyiv": kyiv_str,
         "last_updated_utc": iso_utc,
         "emergencies_count": len(active_emergencies),
+        "streets_not_fresh": not_fresh(streets_data),
         "global_alert": raw_result.get("is_global_emergency", False),
         "streets": [
             {
@@ -828,6 +924,8 @@ def build_output(out_dir: Path, target_streets: list[str], raw_result: dict, now
                 "has_emergency": d.get("has_emergency", False),
                 "emergencies_count": d.get("emergencies_count", 0),
                 "houses_total": d.get("houses_total", 0),
+                "checked_kyiv": d.get("checked_kyiv", kyiv_str),
+                "fresh": d.get("fresh", True),
             }
             for s, d in streets_data.items()
         ],
@@ -848,6 +946,8 @@ def build_output(out_dir: Path, target_streets: list[str], raw_result: dict, now
                 "has_emergency": d.get("has_emergency", False),
                 "emergencies_count": d.get("emergencies_count", 0),
                 "houses_total": d.get("houses_total", 0),
+                "checked_kyiv": d.get("checked_kyiv", kyiv_str),
+                "fresh": d.get("fresh", True),
             }
             for s, d in streets_data.items()
         ],
@@ -918,8 +1018,16 @@ def main(argv=None) -> int:
     for s in target_streets:
         print(f"  - {s}")
 
-    raw_result = scrape_dtek(target_streets)
-    build_output(args.out, target_streets, raw_result)
+    now = dt.datetime.now(dt.timezone.utc)
+    previous = load_previous(args.out)
+    raw_result = scrape_dtek(street_order(target_streets, previous))
+    read = [s for s, d in raw_result.get("streets", {}).items() if d.get("houses_total")]
+    result = merge_previous(raw_result, previous, target_streets, now)
+    build_output(args.out, target_streets, result, now)
+    print(f"Прочитано вулиць: {len(read)} з {len(target_streets)}")
+    stale = not_fresh(result["streets"])
+    if stale:
+        print(f"::warning::ДТЕК: немає свіжих даних ({STREET_FRESH}) по вулицях: {', '.join(stale)}")
     return 0
 
 

@@ -109,6 +109,66 @@ class DtekTest(unittest.TestCase):
             self.assertIn("url=dtek/", root_text)
             self.assertTrue((out / ".nojekyll").exists())
 
+    # Сайт відповів 403 посеред списку: вулиця з аварією не прочиталась — аварія лишається
+    def test_unread_street_keeps_state(self):
+        a, b, c = "вул. Перша", "вул. Друга", "вул. Третя"
+        t0 = dt.datetime(2026, 12, 25, 8, 0, tzinfo=dt.timezone.utc)
+
+        def street(name, em=None):
+            ems = [{"pattern": name, "matched_street": name, "house": em, "end_date": "20:00 25.12.2026"}] if em else []
+            return {"pattern": name, "matched_name": name, "has_emergency": bool(em), "emergencies_count": len(ems),
+                    "emergencies": ems, "houses_total": 10, "houses": {}}
+
+        def run(out, now, streets):
+            prev = dtek.load_previous(out)
+            order = dtek.street_order([a, b, c], prev)
+            res = dtek.merge_previous({"streets": {s["pattern"]: s for s in streets}}, prev, [a, b, c], now)
+            dtek.build_output(out, [a, b, c], res, now)
+            area = json.loads((out / "dtek/areas/pivnichno-brovarskyi.json").read_text(encoding="utf-8"))
+            return order, area, {s["pattern"]: s for s in area["streets"]}
+
+        with tempfile.TemporaryDirectory() as td:
+            out = Path(td)
+            _, area, st = run(out, t0, [street(a), street(b, "3")])
+            self.assertEqual(len(area["emergencies"]), 1)
+            self.assertTrue(st[b]["fresh"])
+            self.assertFalse(st[c]["fresh"])  # ще жодного разу не читали
+            self.assertIsNone(st[c]["checked_kyiv"])
+            md = (out / "dtek/status.md").read_text(encoding="utf-8")
+            self.assertIn("Немає свіжих даних", md)
+
+            # за годину прочиталась лише «c»: аварія на «b» не зникає, час перевірки — старий
+            order, area, st = run(out, t0 + dt.timedelta(hours=1), [street(c)])
+            self.assertEqual(order[0], c)
+            self.assertEqual([e["house"] for e in area["emergencies"]], ["3"])
+            self.assertEqual(st[b]["checked_kyiv"], "25.12.2026, 10:00:00")
+            self.assertTrue(all(s["fresh"] for s in st.values()))
+
+            # понад 3 год без читання — «не свіжа», понад добу — даних немає
+            order, area, st = run(out, t0 + dt.timedelta(hours=4), [street(a)])
+            self.assertEqual(order, [a, b, c])
+            self.assertFalse(st[b]["fresh"])
+            self.assertEqual(len(area["emergencies"]), 1)
+            _, area, st = run(out, t0 + dt.timedelta(hours=25), [])
+            self.assertEqual(area["emergencies"], [])
+            self.assertEqual(st[b]["houses_total"], 0)
+
+            # прочиталась без аварії — лише тепер аварії немає
+            run(out, t0 + dt.timedelta(hours=26), [street(b, "3")])
+            _, area, st = run(out, t0 + dt.timedelta(hours=27), [street(b)])
+            self.assertEqual(area["emergencies"], [])
+            self.assertTrue(st[b]["fresh"])
+
+    def test_previous_without_checked(self):
+        with tempfile.TemporaryDirectory() as td:
+            out = Path(td)
+            self.assertEqual(dtek.load_previous(out), {})
+            (out / "dtek").mkdir()
+            (out / "dtek/latest.json").write_text(json.dumps({
+                "metadata": {"generated_utc": "2026-12-25T09:24:39Z"},
+                "streets": {"a": {"houses_total": 5}, "b": {"houses_total": 0}}}), encoding="utf-8")
+            self.assertEqual(dtek.load_previous(out), {"a": {"houses_total": 5, "checked_utc": "2026-12-25T09:24:39Z"}})
+
 
 if __name__ == "__main__":
     unittest.main()
