@@ -10,6 +10,7 @@ on:
     paths:
       - "relay/dtek.py"
       - "relay/areas.json"
+      - "relay/publish.sh"
       - ".github/workflows/dtek.yml"
 
 permissions:
@@ -17,7 +18,7 @@ permissions:
   actions: write    # продление расписания
 
 concurrency:
-  group: dtek
+  group: dtek-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -65,25 +66,19 @@ jobs:
             echo "Ветки data ещё нет — первый запуск"
           fi
 
+      - name: Tests
+        run: python3 -m unittest discover -s relay -v
+
       - name: Scrape DTEK
         run: python3 relay/dtek.py --out out
 
       - name: Publish to branch data
+        # запуск из другой ветки — проверка, данные для бота не трогаем
+        if: github.ref == 'refs/heads/main'
+        env:
+          MSG: "dtek: аварии"
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          export GIT_INDEX_FILE="$RUNNER_TEMP/data.index"
-          rm -f "$GIT_INDEX_FILE"
-          git --work-tree=out add -A .
-          tree=$(git write-tree)
-          if git rev-parse -q --verify origin/data >/dev/null && \
-             [ "$tree" = "$(git rev-parse 'origin/data^{tree}')" ]; then
-            echo "Без изменений"
-            exit 0
-          fi
-          now=$(date -u +'%Y-%m-%d %H:%M:%S UTC')
-          commit=$(git commit-tree "$tree" -m "dtek: аварии по $now")
-          git push -f origin "$commit:refs/heads/data"
+          sh relay/publish.sh "$MSG" dtek index.html .nojekyll
 
       - name: Keep schedule alive
         if: github.event_name == 'schedule'
