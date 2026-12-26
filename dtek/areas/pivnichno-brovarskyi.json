@@ -1,0 +1,1046 @@
+{
+ "area": "pivnichno-brovarskyi",
+ "title": "Північно-Броварський масив",
+ "generated_kyiv": "26.12.2026, 18:05:40",
+ "has_emergencies": true,
+ "emergencies": [
+  {
+   "pattern": "вул. Малишка Андрія",
+   "matched_street": "вул. Малишка Андрія",
+   "house": "3",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV53.1",
+    "GPV60.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 17:44:30",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Малишка Андрія",
+   "matched_street": "вул. Малишка Андрія",
+   "house": "9",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 17:44:30",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Малишка Андрія",
+   "matched_street": "вул. Малишка Андрія",
+   "house": "11",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 17:44:30",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Малишка Андрія",
+   "matched_street": "вул. Малишка Андрія",
+   "house": "13",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 17:44:30",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Малишка Андрія",
+   "matched_street": "вул. Малишка Андрія",
+   "house": "15",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 17:44:30",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Малишка Андрія",
+   "matched_street": "вул. Малишка Андрія",
+   "house": "17",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 17:44:30",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Малишка Андрія",
+   "matched_street": "вул. Малишка Андрія",
+   "house": "19",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 17:44:30",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Малишка Андрія",
+   "matched_street": "вул. Малишка Андрія",
+   "house": "21",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 17:44:30",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Малишка Андрія",
+   "matched_street": "вул. Малишка Андрія",
+   "house": "23",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 17:44:30",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Малишка Андрія",
+   "matched_street": "вул. Малишка Андрія",
+   "house": "25",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 17:44:30",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Малишка Андрія",
+   "matched_street": "вул. Малишка Андрія",
+   "house": "27",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 17:44:30",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Малишка Андрія",
+   "matched_street": "вул. Малишка Андрія",
+   "house": "29",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 17:44:30",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Малишка Андрія",
+   "matched_street": "вул. Малишка Андрія",
+   "house": "31",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 17:44:30",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Малишка Андрія",
+   "matched_street": "вул. Малишка Андрія",
+   "house": "33",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 17:44:30",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Малишка Андрія",
+   "matched_street": "вул. Малишка Андрія",
+   "house": "35",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 17:44:30",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Малишка Андрія",
+   "matched_street": "вул. Малишка Андрія",
+   "house": "37",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 17:44:30",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Малишка Андрія",
+   "matched_street": "вул. Малишка Андрія",
+   "house": "13/А",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 17:44:30",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Малишка Андрія",
+   "matched_street": "вул. Малишка Андрія",
+   "house": "19/А",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 17:44:30",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Малишка Андрія",
+   "matched_street": "вул. Малишка Андрія",
+   "house": "21/А",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 17:44:30",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Малишка Андрія",
+   "matched_street": "вул. Малишка Андрія",
+   "house": "29/А",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 17:44:30",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Малишка Андрія",
+   "matched_street": "вул. Малишка Андрія",
+   "house": "21/Б",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 17:44:30",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Малишка Андрія",
+   "matched_street": "вул. Малишка Андрія",
+   "house": "31/А",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 17:44:30",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Солов’яненка Анатолія",
+   "matched_street": "вул. Солов’яненка Анатолія",
+   "house": "4",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1",
+    "GPV7.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 17:44:30",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Солов’яненка Анатолія",
+   "matched_street": "вул. Солов’яненка Анатолія",
+   "house": "5",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1",
+    "GPV7.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 17:44:30",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Солов’яненка Анатолія",
+   "matched_street": "вул. Солов’яненка Анатолія",
+   "house": "6",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1",
+    "GPV7.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 17:44:30",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Солов’яненка Анатолія",
+   "matched_street": "вул. Солов’яненка Анатолія",
+   "house": "7",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1",
+    "GPV7.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 17:44:30",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Солов’яненка Анатолія",
+   "matched_street": "вул. Солов’яненка Анатолія",
+   "house": "8",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1",
+    "GPV7.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 17:44:30",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Солов’яненка Анатолія",
+   "matched_street": "вул. Солов’яненка Анатолія",
+   "house": "10",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1",
+    "GPV7.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 17:44:30",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Солов’яненка Анатолія",
+   "matched_street": "вул. Солов’яненка Анатолія",
+   "house": "11",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1",
+    "GPV7.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 17:44:30",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Солов’яненка Анатолія",
+   "matched_street": "вул. Солов’яненка Анатолія",
+   "house": "12",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1",
+    "GPV7.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 17:44:30",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Солов’яненка Анатолія",
+   "matched_street": "вул. Солов’яненка Анатолія",
+   "house": "13",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1",
+    "GPV7.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 17:44:30",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Солов’яненка Анатолія",
+   "matched_street": "вул. Солов’яненка Анатолія",
+   "house": "14",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1",
+    "GPV7.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 17:44:30",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Солов’яненка Анатолія",
+   "matched_street": "вул. Солов’яненка Анатолія",
+   "house": "15",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1",
+    "GPV7.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 17:44:30",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Солов’яненка Анатолія",
+   "matched_street": "вул. Солов’яненка Анатолія",
+   "house": "16",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1",
+    "GPV7.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 17:44:30",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Солов’яненка Анатолія",
+   "matched_street": "вул. Солов’яненка Анатолія",
+   "house": "17",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1",
+    "GPV7.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 17:44:30",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Солов’яненка Анатолія",
+   "matched_street": "вул. Солов’яненка Анатолія",
+   "house": "2/6",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1",
+    "GPV7.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 17:44:30",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Миропільська",
+   "matched_street": "вул. Миропільська",
+   "house": "3",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 18:05:40",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Миропільська",
+   "matched_street": "вул. Миропільська",
+   "house": "13",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 18:05:40",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Миропільська",
+   "matched_street": "вул. Миропільська",
+   "house": "15",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 18:05:40",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Миропільська",
+   "matched_street": "вул. Миропільська",
+   "house": "17",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 18:05:40",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Миропільська",
+   "matched_street": "вул. Миропільська",
+   "house": "21",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 18:05:40",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Миропільська",
+   "matched_street": "вул. Миропільська",
+   "house": "25",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 18:05:40",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Миропільська",
+   "matched_street": "вул. Миропільська",
+   "house": "29",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 18:05:40",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Миропільська",
+   "matched_street": "вул. Миропільська",
+   "house": "31",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 18:05:40",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Миропільська",
+   "matched_street": "вул. Миропільська",
+   "house": "35",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 18:05:40",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Миропільська",
+   "matched_street": "вул. Миропільська",
+   "house": "37",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 18:05:40",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Миропільська",
+   "matched_street": "вул. Миропільська",
+   "house": "39",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 18:05:40",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Миропільська",
+   "matched_street": "вул. Миропільська",
+   "house": "23/16",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 18:05:40",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Миропільська",
+   "matched_street": "вул. Миропільська",
+   "house": "27/16",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 18:05:40",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Миропільська",
+   "matched_street": "вул. Миропільська",
+   "house": "31/А",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 18:05:40",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Миропільська",
+   "matched_street": "вул. Миропільська",
+   "house": "37/В",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 18:05:40",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Миропільська",
+   "matched_street": "вул. Миропільська",
+   "house": "15/А",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 18:05:40",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Миропільська",
+   "matched_street": "вул. Миропільська",
+   "house": "37/Б",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 18:05:40",
+   "fresh": true
+  },
+  {
+   "pattern": "бул. Дарницький",
+   "matched_street": "бул. Дарницький",
+   "house": "1",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 18:05:40",
+   "fresh": true
+  },
+  {
+   "pattern": "бул. Дарницький",
+   "matched_street": "бул. Дарницький",
+   "house": "3",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 18:05:40",
+   "fresh": true
+  },
+  {
+   "pattern": "бул. Дарницький",
+   "matched_street": "бул. Дарницький",
+   "house": "4",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 18:05:40",
+   "fresh": true
+  },
+  {
+   "pattern": "бул. Дарницький",
+   "matched_street": "бул. Дарницький",
+   "house": "7",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 18:05:40",
+   "fresh": true
+  },
+  {
+   "pattern": "бул. Дарницький",
+   "matched_street": "бул. Дарницький",
+   "house": "8",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 18:05:40",
+   "fresh": true
+  },
+  {
+   "pattern": "бул. Дарницький",
+   "matched_street": "бул. Дарницький",
+   "house": "9",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 18:05:40",
+   "fresh": true
+  },
+  {
+   "pattern": "бул. Дарницький",
+   "matched_street": "бул. Дарницький",
+   "house": "10",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 18:05:40",
+   "fresh": true
+  },
+  {
+   "pattern": "бул. Дарницький",
+   "matched_street": "бул. Дарницький",
+   "house": "11",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 18:05:40",
+   "fresh": true
+  },
+  {
+   "pattern": "бул. Дарницький",
+   "matched_street": "бул. Дарницький",
+   "house": "12",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 18:05:40",
+   "fresh": true
+  },
+  {
+   "pattern": "бул. Дарницький",
+   "matched_street": "бул. Дарницький",
+   "house": "13",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 18:05:40",
+   "fresh": true
+  },
+  {
+   "pattern": "бул. Дарницький",
+   "matched_street": "бул. Дарницький",
+   "house": "15",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 18:05:40",
+   "fresh": true
+  },
+  {
+   "pattern": "бул. Дарницький",
+   "matched_street": "бул. Дарницький",
+   "house": "17",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 18:05:40",
+   "fresh": true
+  },
+  {
+   "pattern": "бул. Дарницький",
+   "matched_street": "бул. Дарницький",
+   "house": "19",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 18:05:40",
+   "fresh": true
+  },
+  {
+   "pattern": "бул. Дарницький",
+   "matched_street": "бул. Дарницький",
+   "house": "21",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 18:05:40",
+   "fresh": true
+  },
+  {
+   "pattern": "бул. Дарницький",
+   "matched_street": "бул. Дарницький",
+   "house": "3/А",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 18:05:40",
+   "fresh": true
+  },
+  {
+   "pattern": "бул. Дарницький",
+   "matched_street": "бул. Дарницький",
+   "house": "4/А",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 18:05:40",
+   "fresh": true
+  },
+  {
+   "pattern": "бул. Дарницький",
+   "matched_street": "бул. Дарницький",
+   "house": "8/Б",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 18:05:40",
+   "fresh": true
+  },
+  {
+   "pattern": "бул. Дарницький",
+   "matched_street": "бул. Дарницький",
+   "house": "10/А",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 18:05:40",
+   "fresh": true
+  },
+  {
+   "pattern": "бул. Дарницький",
+   "matched_street": "бул. Дарницький",
+   "house": "8/В",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 18:05:40",
+   "fresh": true
+  },
+  {
+   "pattern": "бул. Дарницький",
+   "matched_street": "бул. Дарницький",
+   "house": "1/А",
+   "sub_type": "Аварійні ремонтні роботи",
+   "reasons": [
+    "GPV54.1"
+   ],
+   "start_date": "11:54 26.12.2026",
+   "end_date": "18:31 26.12.2026",
+   "checked_kyiv": "26.12.2026, 18:05:40",
+   "fresh": true
+  }
+ ],
+ "streets": [
+  {
+   "pattern": "вул. Малишка Андрія",
+   "matched_name": "вул. Малишка Андрія",
+   "has_emergency": true,
+   "emergencies_count": 22,
+   "houses_total": 41,
+   "checked_kyiv": "26.12.2026, 17:44:30",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Солов’яненка Анатолія",
+   "matched_name": "вул. Солов’яненка Анатолія",
+   "has_emergency": true,
+   "emergencies_count": 14,
+   "houses_total": 23,
+   "checked_kyiv": "26.12.2026, 17:44:30",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Миропільська",
+   "matched_name": "вул. Миропільська",
+   "has_emergency": true,
+   "emergencies_count": 17,
+   "houses_total": 35,
+   "checked_kyiv": "26.12.2026, 18:05:40",
+   "fresh": true
+  },
+  {
+   "pattern": "бул. Дарницький",
+   "matched_name": "бул. Дарницький",
+   "has_emergency": true,
+   "emergencies_count": 20,
+   "houses_total": 28,
+   "checked_kyiv": "26.12.2026, 18:05:40",
+   "fresh": true
+  },
+  {
+   "pattern": "вул. Шалетт міста",
+   "matched_name": "вул. Шалетт міста",
+   "has_emergency": false,
+   "emergencies_count": 0,
+   "houses_total": 0,
+   "checked_kyiv": null,
+   "fresh": false
+  },
+  {
+   "pattern": "вул. Юності",
+   "matched_name": "вул. Юності",
+   "has_emergency": false,
+   "emergencies_count": 0,
+   "houses_total": 0,
+   "checked_kyiv": null,
+   "fresh": false
+  },
+  {
+   "pattern": "вул. Космічна",
+   "matched_name": "вул. Космічна",
+   "has_emergency": false,
+   "emergencies_count": 0,
+   "houses_total": 0,
+   "checked_kyiv": null,
+   "fresh": false
+  },
+  {
+   "pattern": "вул. Князя Романа Мстиславича",
+   "matched_name": "вул. Князя Романа Мстиславича",
+   "has_emergency": false,
+   "emergencies_count": 0,
+   "houses_total": 0,
+   "checked_kyiv": null,
+   "fresh": false
+  }
+ ]
+}
