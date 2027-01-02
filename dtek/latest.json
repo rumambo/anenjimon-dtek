@@ -1,0 +1,132 @@
+{
+ "metadata": {
+  "source": "https://www.dtek-kem.com.ua/ua/shutdowns",
+  "generated_utc": "2027-01-02T14:43:59Z",
+  "generated_kyiv": "02.01.2027, 16:43:59",
+  "streets_count": 8
+ },
+ "system": {
+  "banner": null,
+  "is_global_emergency": false
+ },
+ "summary": {
+  "has_active_emergencies": false,
+  "emergencies_count": 0,
+  "streets_with_emergencies": []
+ },
+ "active_emergencies": [],
+ "streets": {
+  "вул. Малишка Андрія": {
+   "pattern": "вул. Малишка Андрія",
+   "matched_name": "вул. Малишка Андрія",
+   "has_emergency": false,
+   "emergencies_count": 0,
+   "emergencies": [],
+   "houses_total": 0,
+   "houses": {},
+   "preset": null,
+   "fact": null,
+   "checked_utc": null,
+   "checked_kyiv": null,
+   "fresh": false
+  },
+  "вул. Солов’яненка Анатолія": {
+   "pattern": "вул. Солов’яненка Анатолія",
+   "matched_name": "вул. Солов’яненка Анатолія",
+   "has_emergency": false,
+   "emergencies_count": 0,
+   "emergencies": [],
+   "houses_total": 0,
+   "houses": {},
+   "preset": null,
+   "fact": null,
+   "checked_utc": null,
+   "checked_kyiv": null,
+   "fresh": false
+  },
+  "вул. Миропільська": {
+   "pattern": "вул. Миропільська",
+   "matched_name": "вул. Миропільська",
+   "has_emergency": false,
+   "emergencies_count": 0,
+   "emergencies": [],
+   "houses_total": 0,
+   "houses": {},
+   "preset": null,
+   "fact": null,
+   "checked_utc": null,
+   "checked_kyiv": null,
+   "fresh": false
+  },
+  "бул. Дарницький": {
+   "pattern": "бул. Дарницький",
+   "matched_name": "бул. Дарницький",
+   "has_emergency": false,
+   "emergencies_count": 0,
+   "emergencies": [],
+   "houses_total": 0,
+   "houses": {},
+   "preset": null,
+   "fact": null,
+   "checked_utc": null,
+   "checked_kyiv": null,
+   "fresh": false
+  },
+  "вул. Шалетт міста": {
+   "pattern": "вул. Шалетт міста",
+   "matched_name": "вул. Шалетт міста",
+   "has_emergency": false,
+   "emergencies_count": 0,
+   "emergencies": [],
+   "houses_total": 0,
+   "houses": {},
+   "preset": null,
+   "fact": null,
+   "checked_utc": null,
+   "checked_kyiv": null,
+   "fresh": false
+  },
+  "вул. Юності": {
+   "pattern": "вул. Юності",
+   "matched_name": "вул. Юності",
+   "has_emergency": false,
+   "emergencies_count": 0,
+   "emergencies": [],
+   "houses_total": 0,
+   "houses": {},
+   "preset": null,
+   "fact": null,
+   "checked_utc": null,
+   "checked_kyiv": null,
+   "fresh": false
+  },
+  "вул. Космічна": {
+   "pattern": "вул. Космічна",
+   "matched_name": "вул. Космічна",
+   "has_emergency": false,
+   "emergencies_count": 0,
+   "emergencies": [],
+   "houses_total": 0,
+   "houses": {},
+   "preset": null,
+   "fact": null,
+   "checked_utc": null,
+   "checked_kyiv": null,
+   "fresh": false
+  },
+  "вул. Князя Романа Мстиславича": {
+   "pattern": "вул. Князя Романа Мстиславича",
+   "matched_name": "вул. Князя Романа Мстиславича",
+   "has_emergency": false,
+   "emergencies_count": 0,
+   "emergencies": [],
+   "houses_total": 0,
+   "houses": {},
+   "preset": null,
+   "fact": null,
+   "checked_utc": null,
+   "checked_kyiv": null,
+   "fresh": false
+  }
+ }
+}

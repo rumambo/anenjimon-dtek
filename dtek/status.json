@@ -1,0 +1,83 @@
+{
+ "status": "OK",
+ "last_updated_kyiv": "02.01.2027, 16:43:59",
+ "last_updated_utc": "2027-01-02T14:43:59Z",
+ "emergencies_count": 0,
+ "streets_not_fresh": [
+  "вул. Малишка Андрія",
+  "вул. Солов’яненка Анатолія",
+  "вул. Миропільська",
+  "бул. Дарницький",
+  "вул. Шалетт міста",
+  "вул. Юності",
+  "вул. Космічна",
+  "вул. Князя Романа Мстиславича"
+ ],
+ "global_alert": false,
+ "streets": [
+  {
+   "street": "вул. Малишка Андрія",
+   "has_emergency": false,
+   "emergencies_count": 0,
+   "houses_total": 0,
+   "checked_kyiv": null,
+   "fresh": false
+  },
+  {
+   "street": "вул. Солов’яненка Анатолія",
+   "has_emergency": false,
+   "emergencies_count": 0,
+   "houses_total": 0,
+   "checked_kyiv": null,
+   "fresh": false
+  },
+  {
+   "street": "вул. Миропільська",
+   "has_emergency": false,
+   "emergencies_count": 0,
+   "houses_total": 0,
+   "checked_kyiv": null,
+   "fresh": false
+  },
+  {
+   "street": "бул. Дарницький",
+   "has_emergency": false,
+   "emergencies_count": 0,
+   "houses_total": 0,
+   "checked_kyiv": null,
+   "fresh": false
+  },
+  {
+   "street": "вул. Шалетт міста",
+   "has_emergency": false,
+   "emergencies_count": 0,
+   "houses_total": 0,
+   "checked_kyiv": null,
+   "fresh": false
+  },
+  {
+   "street": "вул. Юності",
+   "has_emergency": false,
+   "emergencies_count": 0,
+   "houses_total": 0,
+   "checked_kyiv": null,
+   "fresh": false
+  },
+  {
+   "street": "вул. Космічна",
+   "has_emergency": false,
+   "emergencies_count": 0,
+   "houses_total": 0,
+   "checked_kyiv": null,
+   "fresh": false
+  },
+  {
+   "street": "вул. Князя Романа Мстиславича",
+   "has_emergency": false,
+   "emergencies_count": 0,
+   "houses_total": 0,
+   "checked_kyiv": null,
+   "fresh": false
+  }
+ ]
+}
